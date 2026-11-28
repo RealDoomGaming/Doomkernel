@@ -13,6 +13,7 @@
 
 vbe_mode_info_t VBE;
 
+static volatile uint8_t drawing;
 
 // we define an array which saves all of the stuff printed so we can build in scroll later
 static char characters[BUF_ROWS][BUF_COLS];
@@ -170,6 +171,10 @@ void store_character(char c) {
 }
 
 void scroll(uint8_t up_down) {
+    if (drawing == 1) {
+        return;
+    }
+
     // if up_down is 1 then we want to scroll up else if its 0 we want to scroll down
     if (up_down == 1) {
         // we can only scroll if there is still a line above to scroll to
@@ -191,6 +196,7 @@ void scroll(uint8_t up_down) {
 }
 
 void vbe_write(char c) {   
+    drawing = 1;
     const glyph *character = get_glyph((const char) c);
     hide_cursor();
 
@@ -218,6 +224,8 @@ void vbe_write(char c) {
         cursor_y = max_height - 1;
         redraw_screen();
     }
+
+    drawing = 0;
 }
 
 void write_logo_character(char c, uint32_t text_size, uint32_t x, uint32_t y) {
