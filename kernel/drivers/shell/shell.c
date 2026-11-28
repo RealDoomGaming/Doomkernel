@@ -11,6 +11,12 @@ static char *line_buffer[MAX_CHARS_IN_LINE];
 // the counter how much we saved in the buffer already
 static uint64_t length;
 
+void buffer_clear();
+
+void init_shell() {
+    buffer_clear();
+}
+
 void print_promt() {
     // in this function we just print the prompt
     const char prompt = "DOOMKERNEL> ";

@@ -17,6 +17,7 @@
 #include <gdt/gdt.h>
 #include <com-ports/com1.h>
 #include <video/vbe.h>
+#include <shell/shell.h>
 
 static const uint8_t USER_DS = 0x1B;
 static const uint8_t USER_CS = 0x23;
@@ -245,6 +246,23 @@ void boot_into_kernel() {
     printf("\n");
 }
 
+void init_shell_kernel() {
+    // init shell
+    init_shell();
+
+    // then infinite loop where we just wait for keys and do stuff based on them
+    char typed;
+    do {
+        // we get a input key
+        typed = wait_for_key();
+
+        if ()
+
+        // and we directly print it to the terminal
+        vbe_write(typed);
+
+    } while (typed != 27);
+}
 
 void kernel_main(uint64_t mmap_addr, uint16_t mmap_count, uint64_t initrd_addr, uint64_t vbe_info_addr) {
     // for initing the com1
@@ -288,6 +306,9 @@ void kernel_main(uint64_t mmap_addr, uint16_t mmap_count, uint64_t initrd_addr, 
 
     // printing with our custom printf function :DD
     printf("[kernel] Successfully booted into the kernel!\n");
+
+    // then we init our shell
+    init_shell_kernel();
 
     // while loop so the cpu doesnt run off into memory junk
     while (1) {
