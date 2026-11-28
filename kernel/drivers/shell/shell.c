@@ -7,7 +7,7 @@
 #define MAX_CHARS_IN_LINE 128
 
 // the buffer for each character in each line
-static char *line_buffer[MAX_CHARS_IN_LINE];
+static char line_buffer[MAX_CHARS_IN_LINE];
 // the counter how much we saved in the buffer already
 static uint64_t length;
 
@@ -54,8 +54,8 @@ void handle_command() {
     // handle handle
 }
 
-uint64_t shell_handle_key(char *c) {
-    if (&c == '\n') {
+uint64_t shell_handle_key(char c) {
+    if (c == '\n') {
         // do something with the command in the future
         handle_command();
         // and then clear the buffer

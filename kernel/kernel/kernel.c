@@ -257,7 +257,7 @@ void init_shell_kernel() {
         // we get a input key
         typed = wait_for_key();
 
-        print = shell_handle_key(&typed);
+        print = shell_handle_key(typed);
 
         // and we print it to the terminal if we wrote typed in anything other then an enter
         if (print == 1) {

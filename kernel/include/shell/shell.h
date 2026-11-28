@@ -5,6 +5,6 @@
 
 void init_shell();
 void buffer_clear();
-uint64_t shell_handle_key(char *);
+uint64_t shell_handle_key(char);
 
 #endif
