@@ -43,7 +43,7 @@ uint64_t buffer_add_char(char *c) {
 void buffer_clear() {
     // in this function we want to clear the buffer and reset its length
     for (uint64_t i = 0; i < MAX_CHARS_IN_LINE; i++) {
-        line_buffer[i] = '';
+        line_buffer[i] = ' ';
     }
 
     length = 0;
@@ -55,7 +55,7 @@ void handle_command() {
 }
 
 uint64_t shell_handle_key(char *c) {
-    if (c == '\n') {
+    if (&c == '\n') {
         // do something with the command in the future
         handle_command();
         // and then clear the buffer
