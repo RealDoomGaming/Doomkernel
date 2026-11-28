@@ -19,7 +19,7 @@ void init_shell() {
 
 void print_promt() {
     // in this function we just print the prompt
-    const char prompt = "DOOMKERNEL> ";
+    const char *prompt = "DOOMKERNEL> ";
     
     uint64_t idx = 0;
     while (prompt[idx] != '\0') {
@@ -31,7 +31,7 @@ void print_promt() {
 uint64_t buffer_add_char(char *c) {
     // if we have still space in the buffer we add stuff to it
     if (length < MAX_CHARS_IN_LINE) {
-        memcpy(line_buffer[length, c, sizeof(char)]);
+        memcpy(line_buffer[length], c, sizeof(char));
         // increase length of buffer
         length++;
         return 1;
@@ -43,7 +43,7 @@ uint64_t buffer_add_char(char *c) {
 void buffer_clear() {
     // in this function we want to clear the buffer and reset its length
     for (uint64_t i = 0; i < MAX_CHARS_IN_LINE; i++) {
-        line_buffer[i] = ' ';
+        line_buffer[i] = (char *)' ';
     }
 
     length = 0;
