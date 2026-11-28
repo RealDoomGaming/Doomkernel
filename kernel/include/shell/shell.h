@@ -1,8 +1,9 @@
 #ifndef __SHELL_H
 #define __SHELL_H
 
-void buffer_add_char(char *);
+#include <stdint.h>
+
 void buffer_clear();
-void shell_handle_key(char *)
+uint64_t shell_handle_key(char *)
 
 #endif

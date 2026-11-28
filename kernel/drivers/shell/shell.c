@@ -28,13 +28,16 @@ void print_promt() {
     }
 }
 
-void buffer_add_char(char *c) {
+uint64_t buffer_add_char(char *c) {
     // if we have still space in the buffer we add stuff to it
     if (length < MAX_CHARS_IN_LINE) {
         memcpy(line_buffer[length, c, sizeof(char)]);
         // increase length of buffer
         length++;
+        return 1;
     }
+
+    return 0;
 }
 
 void buffer_clear() {
@@ -47,6 +50,28 @@ void buffer_clear() {
     print_promt();
 }
 
-void shell_handle_key(char *c) {
-    
+void handle_command() {
+    // handle handle
+}
+
+uint64_t shell_handle_key(char *c) {
+    if (c == '\n') {
+        // do something with the command in the future
+        handle_command();
+        // and then clear the buffer
+        buffer_clear();
+        return 0;
+    }
+
+    // we check if we could even add the character to the buffer
+    uint64_t added_sucessfully = buffer_add_char(c);
+
+    // and if we could add them then we can say the function in the kernel
+    // to also write this character
+    if (added_sucessfully == 1) {
+        return 1;
+    } 
+
+    // but else we tell it to not write it
+    return 0;
 }

@@ -252,16 +252,19 @@ void init_shell_kernel() {
 
     // then infinite loop where we just wait for keys and do stuff based on them
     char typed;
+    uint64_t print;
     do {
         // we get a input key
         typed = wait_for_key();
 
-        shell_handle_key(&typed);
+        print = shell_handle_key(&typed);
 
-        // and we directly print it to the terminal
-        vbe_write(typed);
+        // and we print it to the terminal if we wrote typed in anything other then an enter
+        if (print == 1) {
+            vbe_write(typed);
+        }
 
-    } while (typed != 27);
+    } while (1);
 }
 
 void kernel_main(uint64_t mmap_addr, uint16_t mmap_count, uint64_t initrd_addr, uint64_t vbe_info_addr) {
