@@ -38,4 +38,5 @@ void buffer_clear() {
     }
 
     length = 0;
+    print_promt();
 }
