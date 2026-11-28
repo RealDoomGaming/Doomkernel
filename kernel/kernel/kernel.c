@@ -256,7 +256,7 @@ void init_shell_kernel() {
         // we get a input key
         typed = wait_for_key();
 
-        if ()
+        shell_handle_key(&typed);
 
         // and we directly print it to the terminal
         vbe_write(typed);
