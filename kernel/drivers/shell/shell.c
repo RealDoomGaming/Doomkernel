@@ -4,8 +4,6 @@
 #include <stdint.h>
 #include <string.h>
 
-#define MAX_CHARS_IN_LINE 128
-
 // the buffer for each character in each line
 static char line_buffer[MAX_CHARS_IN_LINE];
 // the counter how much we saved in the buffer already
@@ -49,6 +47,8 @@ void buffer_clear() {
     length = 0;
     print_promt();
 }
+
+void get_command()
 
 void handle_command() {
     // handle handle
