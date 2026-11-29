@@ -48,7 +48,9 @@ void buffer_clear() {
     print_promt();
 }
 
-void get_command()
+void get_command() {
+    
+}
 
 void handle_command() {
     // handle handle
