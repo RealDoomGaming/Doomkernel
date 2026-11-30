@@ -6,9 +6,9 @@
 #define MAX_CHARS_IN_LINE 128
 #define MAX_ARGUMENTS 64
 
-typedef struct  {
-    char *arg,
-    char *argv[MAX_ARGUMENTS],
+typedef struct {
+    char *argument;
+    char *argv[MAX_ARGUMENTS];
 } command_t;
 
 void init_shell();
