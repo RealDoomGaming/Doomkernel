@@ -49,7 +49,7 @@ void buffer_clear() {
 }
 
 void get_command() {
-    
+    // here we will get the comment so the first part from the input
 }
 
 void handle_command() {
