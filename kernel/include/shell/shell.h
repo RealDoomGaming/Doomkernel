@@ -7,8 +7,10 @@
 #define MAX_ARGUMENTS 64
 
 typedef struct {
-    char *argument;
+    // we dont need a seperate argument for the command here because argv[0] points to the command
     char *argv[MAX_ARGUMENTS];
+    // but we do need to know how many arguments there are
+    uint64_t argc;
 } command_t;
 
 void init_shell();

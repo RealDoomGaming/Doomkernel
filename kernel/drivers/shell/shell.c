@@ -50,6 +50,7 @@ void buffer_clear() {
 
 void get_command() {
     // here we will get the comment so the first part from the input
+    // so we start reading the stuff from the line buffer until '\0'
 }
 
 void handle_command() {
