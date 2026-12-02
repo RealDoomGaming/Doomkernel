@@ -6,7 +6,7 @@
 uint64_t skip_spaces(char line_buffer[MAX_CHARS_IN_LINE], uint64_t start_idx) {
     uint64_t end_idx = start_idx;
 
-    while (line_buffer[end_idx] == ' ' && line_buffer != '\0') {
+    while (line_buffer[end_idx] == ' ' && line_buffer[end_idx] != '\0') {
         line_buffer[end_idx] = '\0';
         end_idx++;
     }

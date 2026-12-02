@@ -1,8 +1,10 @@
 #include <shell/shell.h>
 #include <video/vbe.h>
+#include <shell/tokenizer.h>
 
 #include <stdint.h>
 #include <string.h>
+#include <stdlib.h>
 
 // the buffer for each character in each line
 static char line_buffer[MAX_CHARS_IN_LINE];
@@ -53,14 +55,18 @@ void get_command() {
     // so we start reading the stuff from the line buffer until '\0'
 }
 
-void handle_command() {
+void handle_command(command_t *command) {
     // handle handle
+    tokenize(command, line_buffer);
 }
 
 uint64_t shell_handle_key(char c) {
     if (c == '\n') {
+        // create new command_t struct
+        command_t *command = (command_t*)malloc(sizeof(command_t));
+
         // do something with the command in the future
-        handle_command();
+        handle_command(command);
         // and then clear the buffer
         buffer_clear();
         return 0;
