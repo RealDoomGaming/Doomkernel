@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-uint64_t skip_spaces(char line_buffer[MAX_CHARS_IN_LINE], uint64_t start_idx) {
+uint64_t skip_spaces(char line_buffer[MAX_CHARS_IN_LINE+1], uint64_t start_idx) {
     uint64_t end_idx = start_idx;
 
     while (line_buffer[end_idx] == ' ' && line_buffer[end_idx] != '\0') {
@@ -15,7 +15,7 @@ uint64_t skip_spaces(char line_buffer[MAX_CHARS_IN_LINE], uint64_t start_idx) {
 }
 
 
-void tokenize(command_t *command_struct, char line_buffer[MAX_CHARS_IN_LINE]) {
+void tokenize(command_t *command_struct, char line_buffer[MAX_CHARS_IN_LINE+1]) {
     // we go through the line buffer and save the command (first word), replace every space with '\0' and every space after it
     // and we also save the start of each word so we can later read the commands from memory
 
@@ -44,5 +44,6 @@ void tokenize(command_t *command_struct, char line_buffer[MAX_CHARS_IN_LINE]) {
         }
     }
 
+    line_buffer[idx++] = '\0';
     command_struct->argc = argv_idx;
 }

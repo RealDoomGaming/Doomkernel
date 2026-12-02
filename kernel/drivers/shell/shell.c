@@ -7,7 +7,7 @@
 #include <stdlib.h>
 
 // the buffer for each character in each line
-static char line_buffer[MAX_CHARS_IN_LINE];
+static char line_buffer[MAX_CHARS_IN_LINE+1];
 // the counter how much we saved in the buffer already
 static uint64_t length;
 
