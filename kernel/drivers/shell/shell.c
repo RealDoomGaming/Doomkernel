@@ -2,6 +2,7 @@
 #include <video/vbe.h>
 #include <shell/tokenizer.h>
 
+#include <stdio.h>
 #include <stdint.h>
 #include <string.h>
 #include <stdlib.h>
@@ -50,14 +51,24 @@ void buffer_clear() {
     print_promt();
 }
 
-void get_command() {
+void get_command(command_t *command) {
     // here we will get the comment so the first part from the input
     // so we start reading the stuff from the line buffer until '\0'
+    
+    uint64_t offset = 0;
+    // argv[0] is the command itself
+    while((char *)(command->argv[0] += offset) != '\0') {
+        printf("%s", (char *)command->argv[0]);
+        offset++;
+    }
+
+    return;
 }
 
 void handle_command(command_t *command) {
     // handle handle
     tokenize(command, line_buffer);
+    get_command(command);
 }
 
 uint64_t shell_handle_key(char c) {
