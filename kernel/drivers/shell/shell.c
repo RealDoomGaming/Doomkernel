@@ -51,18 +51,22 @@ void buffer_clear() {
     print_promt();
 }
 
-void get_command(command_t *command) {
+char *get_command(command_t *command) {
     // here we will get the comment so the first part from the input
     // so we start reading the stuff from the line buffer until '\0'
+    char *command_string;
     
     uint64_t offset = 0;
     // argv[0] is the command itself
-    while((char *)(command->argv[0] + offset) != '\0') {
-        printf("%s", (char *)command->argv[0]);
+    while((char)(command->argv[0][offset]) != '\0') {
+        // printf("%c", (char)command->argv[0][offset]);
+        command_string[offset] = (char)command->argv[0][offset];
         offset++;
     }
 
-    return;
+    command_string[offset++] = '\0';
+    printf("%s", command_string);
+    return command_string;
 }
 
 void handle_command(command_t *command) {
