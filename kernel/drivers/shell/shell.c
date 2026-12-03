@@ -57,7 +57,7 @@ void get_command(command_t *command) {
     
     uint64_t offset = 0;
     // argv[0] is the command itself
-    while((char *)(command->argv[0] += offset) != '\0') {
+    while((char *)(command->argv[0] + offset) != '\0') {
         printf("%s", (char *)command->argv[0]);
         offset++;
     }
