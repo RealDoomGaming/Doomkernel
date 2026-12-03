@@ -79,7 +79,7 @@ void handle_command(command_t *command) {
         //  memcmp(const char* string1, const char* string2, size_t s1_len)
         printf("\n Command to compare: %s", gotten_command);
         printf("\n Command to compare to: %s", valid_commands[idx]);
-        if (memcmp(gotten_command, valid_commands[idx], sizeof(gotten_command))) {
+        if (memcmp(gotten_command, valid_commands[idx], sizeof(gotten_command)) == 0) {
             found = 1;
             break;
         }
@@ -87,7 +87,7 @@ void handle_command(command_t *command) {
     }
 
     if (found == 0) {
-        printf("\n Command %s was not found. \n", gotten_command);
+        printf("\n Command %s was not found.", gotten_command);
     }
 }
 
