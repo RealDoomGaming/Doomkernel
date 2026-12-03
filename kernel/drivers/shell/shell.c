@@ -65,14 +65,28 @@ char *get_command(command_t *command) {
     }
 
     command_string[offset++] = '\0';
-    printf("%s", command_string);
     return command_string;
 }
 
 void handle_command(command_t *command) {
     // handle handle
     tokenize(command, line_buffer);
-    get_command(command);
+    char *gotten_command = get_command(command);
+
+    uint8_t found = 0;
+    uint64_t idx = 0;
+    while (idx < COMMANDS) {
+        //  memcmp(const char* string1, const char* string2, size_t s1_len)
+        if (memcmp(gotten_command, valid_commands[idx], sizeof(gotten_command))) {
+            found = 1;
+            break;
+        }
+        idx++;
+    }
+
+    if (found == 0) {
+        printf("\n Command %s was not found. \n", gotten_command);
+    }
 }
 
 uint64_t shell_handle_key(char c) {
