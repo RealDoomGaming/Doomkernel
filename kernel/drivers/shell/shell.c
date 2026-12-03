@@ -77,6 +77,8 @@ void handle_command(command_t *command) {
     uint64_t idx = 0;
     while (idx < COMMANDS) {
         //  memcmp(const char* string1, const char* string2, size_t s1_len)
+        printf("\n Command to compare: %s", gotten_command);
+        printf("\n Command to compare to: %s", valid_commands[idx]);
         if (memcmp(gotten_command, valid_commands[idx], sizeof(gotten_command))) {
             found = 1;
             break;
