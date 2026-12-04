@@ -1,11 +1,12 @@
 #include <string.h>
+#include <stdint.h>
 
 int strcmp(char *s1, char *s2) {
     size_t s1_length = strlen(s1);
     size_t s2_length = strlen(s1);
 
     if (s1_length != s2_length) {
-        return 0
+        return 0;
     }
 
     uint64_t idx = 0;
