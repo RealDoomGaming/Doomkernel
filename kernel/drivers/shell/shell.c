@@ -75,19 +75,22 @@ void handle_command(command_t *command) {
 
     uint8_t found = 0;
     uint64_t idx = 0;
-    while (idx < COMMANDS) {
+    while (idx < COMMANDS && found == 0) {
         //  memcmp(const char* string1, const char* string2, size_t s1_len)
         printf("\n Command to compare: %s", gotten_command);
         printf("\n Command to compare to: %s", valid_commands[idx]);
         if (memcmp(gotten_command, valid_commands[idx], sizeof(gotten_command)) == 0) {
             found = 1;
-            break;
         }
+
+        printf("%d", found);
         idx++;
     }
 
     if (found == 0) {
         printf("\n Command %s was not found.", gotten_command);
+    } else {
+        // else if we got a valid comment we need to actually know what arguments to expect
     }
 }
 
