@@ -1,6 +1,7 @@
 #include <shell/shell.h>
 #include <video/vbe.h>
 #include <shell/tokenizer.h>
+#include <shell/commands.h>
 
 #include <stdio.h>
 #include <stdint.h>
@@ -68,29 +69,25 @@ char *get_command(command_t *command) {
     return command_string;
 }
 
-void handle_command(command_t *command) {
+int handle_command(command_t *command) {
     // handle handle
     tokenize(command, line_buffer);
     char *gotten_command = get_command(command);
 
+    uint64_t command_index = -1;
     uint8_t found = 0;
     uint64_t idx = 0;
     while (idx < COMMANDS && found == 0) {
         //  memcmp(const char* string1, const char* string2, size_t s1_len)
-        printf("\n Command to compare: %s", gotten_command);
-        printf("\n Command to compare to: %s", valid_commands[idx]);
         if (strcmp(gotten_command, valid_commands[idx]) == 1) {
             found = 1;
+            command_index = idx;
         }
 
         idx++;
     }
 
-    if (found == 0) {
-        printf("\n Command %s was not found.", gotten_command);
-    } else {
-        // else if we got a valid comment we need to actually know what arguments to expect
-    }
+    return command_index;
 }
 
 uint64_t shell_handle_key(char c) {
@@ -99,7 +96,9 @@ uint64_t shell_handle_key(char c) {
         command_t *command = (command_t*)malloc(sizeof(command_t));
 
         // do something with the command in the future
-        handle_command(command);
+        int command_index = handle_command(command);
+        // forward the command so we call the right function
+        forward_command(command_index);
         // and then clear the buffer
         buffer_clear();
         return 0;
