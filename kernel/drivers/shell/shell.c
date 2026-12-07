@@ -2,6 +2,7 @@
 #include <video/vbe.h>
 #include <shell/tokenizer.h>
 #include <shell/commands.h>
+#include <commands/help.h>
 
 #include <stdio.h>
 #include <stdint.h>
