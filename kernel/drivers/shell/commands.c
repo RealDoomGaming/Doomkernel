@@ -15,6 +15,9 @@ void forward_command(int command_index) {
             // just for testing
             printf("\nValid Command faerts");
             break;
+        case CMD_HELP:
+            help();
+            break;
         default:
             printf("\nNot a Valid Command");
             break;

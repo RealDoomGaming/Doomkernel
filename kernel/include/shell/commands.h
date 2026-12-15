@@ -6,8 +6,12 @@
 typedef enum {
     CMD_HENLOS = 0,
     CMD_FAERTS = 1, 
+    CMD_HELP = 2,
 } command_id_t;
 
 void forward_command(int);
+
+// the commands of the shell
+void help();
 
 #endif
