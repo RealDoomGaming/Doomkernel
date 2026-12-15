@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <limits.h>
 
 // this is the maximum that we can map because of the entries we made in the bootloader
@@ -10,8 +11,7 @@
 uint64_t heap_beginning = 0;;
 uint64_t heap_end = 0;
 uint64_t last_alloc = 0;
-uint64_t memory_used = 0;;
-
+uint64_t memory_used = 0;
 
 void memory_init(uint64_t kernel_end, mmap_entry_t *mmap, uint16_t mmap_count) {
     heap_beginning = ALIGN_UP(kernel_end + 0x1000);   // the beginning of the heap is the kernel end with a bit of a buffer between them and we also need to Align the start of the heap
