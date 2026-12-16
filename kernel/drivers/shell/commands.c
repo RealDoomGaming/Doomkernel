@@ -18,6 +18,9 @@ void forward_command(int command_index) {
         case CMD_HELP:
             help();
             break;
+        case CMD_MEMINFO:
+            meminfo();
+            break;
         default:
             printf("\nNot a Valid Command");
             break;

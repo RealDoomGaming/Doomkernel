@@ -8,7 +8,7 @@
 #define COMMANDS 3
 
 // right now henlos is only a test command so I see if it can recognise if a command is in this list
-static const char *valid_commands[COMMANDS] = {"henlos", "faerts", "help"};
+static const char *valid_commands[COMMANDS] = {"henlos", "faerts", "help", "meminfo"};
 
 typedef struct {
     // we dont need a seperate argument for the command here because argv[0] points to the command

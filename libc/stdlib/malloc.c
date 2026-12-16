@@ -9,7 +9,7 @@
 #define MAPPED_LIMIT 0x40000000UL
 #define HEAP_MIN 0x800000UL // this is the minimum because we dont want the heap to grow into user space
 
-meminfo memory_info = {0};
+meminfo_t memory_info = {0};
 
 void memory_init(uint64_t kernel_end, mmap_entry_t *mmap, uint16_t mmap_count) {
     memory_info.heap_beginning = ALIGN_UP(kernel_end + 0x1000);   // the beginning of the heap is the kernel end with a bit of a buffer between them and we also need to Align the start of the heap
