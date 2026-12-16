@@ -3,10 +3,13 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <limits.h>
+#include <globals.h>
 
 // this is the maximum that we can map because of the entries we made in the bootloader
 #define MAPPED_LIMIT 0x40000000UL
 #define HEAP_MIN 0x800000UL // this is the minimum because we dont want the heap to grow into user space
+
+meminfo memory_info = {0};
 
 uint64_t heap_beginning = 0;;
 uint64_t heap_end = 0;

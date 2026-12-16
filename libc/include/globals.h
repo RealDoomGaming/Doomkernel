@@ -15,7 +15,7 @@ typedef struct {
     uint64_t last_alloc;
 } meminfo;
 
-meminfo memory_info;
+extern meminfo memory_info;
 
 extern output_state DISPLAY_STATE;
 
