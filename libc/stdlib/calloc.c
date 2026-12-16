@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>
+#include <globals.h>
 
 void* calloc(size_t amount, size_t size) {
     // calloc is simmilar to malloc only that the size we need to allocate is amount * size instead of only the size
@@ -25,14 +26,14 @@ void* calloc(size_t amount, size_t size) {
 
     uint64_t total_size = ALIGN_UP(amount * size);
 
-    uint8_t *memory_loc = (uint8_t*) heap_beginning;
+    uint8_t *memory_loc = (uint8_t*) memory_info.heap_beginning;
 
-    if (heap_beginning == 0) {
+    if (memory_info.heap_beginning == 0) {
         // not inited yet
         return 0;
     }
 
-    while ((uint64_t) memory_loc < last_alloc) {
+    while ((uint64_t) memory_loc < memory_info.last_alloc) {
 
         alloc_t *alloc = (alloc_t*)memory_loc;
 
@@ -57,7 +58,7 @@ void* calloc(size_t amount, size_t size) {
             }
 
             alloc->status = 1;
-            memory_used += alloc->size + sizeof(alloc_t);
+            memory_info.memory_used += alloc->size + sizeof(alloc_t);
             memset((void*)((uint64_t)alloc + sizeof(alloc_t)), 0, total_size);
 
             return (void*)(memory_loc + sizeof(alloc_t));
@@ -68,7 +69,7 @@ void* calloc(size_t amount, size_t size) {
     }
 
     new_alloc:;
-    if (last_alloc + total_size + sizeof(alloc_t) >= heap_end) {
+    if (memory_info.last_alloc + total_size + sizeof(alloc_t) >= memory_info.heap_end) {
         return 0;
     }
 
@@ -76,9 +77,9 @@ void* calloc(size_t amount, size_t size) {
     new->status = 1;
     new->size = total_size;
 
-    last_alloc += total_size + sizeof(alloc_t);
+    memory_info.last_alloc += total_size + sizeof(alloc_t);
 
-    memory_used += total_size + sizeof(alloc_t);
+    memory_info.memory_used += total_size + sizeof(alloc_t);
 
     memset((void*)((uint64_t)new + sizeof(alloc_t)), 0, total_size);
 

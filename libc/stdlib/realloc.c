@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <limits.h>
+#include <globals.h>
 
 void* realloc(void* ptr, size_t size) {
     // realloc will make a new memory chunck, and shift everything of the old data over
@@ -42,7 +43,7 @@ void* realloc(void* ptr, size_t size) {
             alloc_cur->size = size;
 
             // the remainder was split off so its free now
-            memory_used -= remainder->size + sizeof(alloc_t);
+            memory_info.memory_used -= remainder->size + sizeof(alloc_t);
         }
 
 

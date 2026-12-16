@@ -11,22 +11,17 @@
 
 meminfo memory_info = {0};
 
-uint64_t heap_beginning = 0;;
-uint64_t heap_end = 0;
-uint64_t last_alloc = 0;
-uint64_t memory_used = 0;
-
 void memory_init(uint64_t kernel_end, mmap_entry_t *mmap, uint16_t mmap_count) {
-    heap_beginning = ALIGN_UP(kernel_end + 0x1000);   // the beginning of the heap is the kernel end with a bit of a buffer between them and we also need to Align the start of the heap
+    memory_info.heap_beginning = ALIGN_UP(kernel_end + 0x1000);   // the beginning of the heap is the kernel end with a bit of a buffer between them and we also need to Align the start of the heap
 
     // this is so the heap doesnt start to low in memory 
-    if (heap_beginning < HEAP_MIN) {
-        heap_beginning = HEAP_MIN;
+    if ( memory_info.heap_beginning < HEAP_MIN) {
+         memory_info.heap_beginning = HEAP_MIN;
     }
 
     // debugging messages
     printf("[memory] kernel end at %x\n", kernel_end);
-    printf("[memory] heap beginning padded to %x\n", heap_beginning);
+    printf("[memory] heap beginning padded to %x\n",  memory_info.heap_beginning);
 
     // this will be used to track the biggest continuous usable chunck of memory
     uint64_t best_base = 0;
@@ -58,13 +53,13 @@ void memory_init(uint64_t kernel_end, mmap_entry_t *mmap, uint16_t mmap_count) {
         }
 
         // then we check if the entry is below our defined heap beginning so this prevents the heap from placing itself in low ram
-        if (entry_end <= heap_beginning) {
+        if (entry_end <=  memory_info.heap_beginning) {
             continue;
         }
 
         // then if an entry starts before our heap beginning but ends after our heap beginning we just shift its starting addr
-        if (entry_start < heap_beginning) {
-            entry_start = heap_beginning;
+        if (entry_start <  memory_info.heap_beginning) {
+            entry_start =  memory_info.heap_beginning;
         }
 
         // and because of that we have to calculate the length new here even if the entry doesnt start below our defined heap beginning
@@ -82,22 +77,22 @@ void memory_init(uint64_t kernel_end, mmap_entry_t *mmap, uint16_t mmap_count) {
 
     // and then finally after searching for the biggest entry we have a fallback
     if (best_len == 0) {
-        heap_end = heap_beginning + 0x100000;
+        memory_info.heap_end =  memory_info.heap_beginning + 0x100000;
     } else {
         // aligning the heap beginning here too
-        heap_beginning = ALIGN_UP(best_base);
-        heap_end = best_base + best_len;
+        memory_info.heap_beginning = ALIGN_UP(best_base);
+        memory_info.heap_end = best_base + best_len;
     }
 
-    if (heap_end > MAPPED_LIMIT) {
-        heap_end = MAPPED_LIMIT;
+    if (memory_info.heap_end > MAPPED_LIMIT) {
+        memory_info.heap_end = MAPPED_LIMIT;
     }
 
-    last_alloc = heap_beginning;
-    memory_used = 0;
+    memory_info.last_alloc =  memory_info.heap_beginning;
+    memory_info.memory_used = 0;
 
     // some messages for error printing
-    printf("[memory] heap set to beginning=%x and end=%x\n", heap_beginning, heap_end);
+    printf("[memory] heap set to beginning=%x and end=%x\n",  memory_info.heap_beginning, memory_info.heap_end);
 }
 
 void* malloc(size_t size) {
@@ -108,7 +103,7 @@ void* malloc(size_t size) {
         return 0;
     }
 
-    if (heap_beginning == 0) {
+    if ( memory_info.heap_beginning == 0) {
         // not inited yet
         return 0;
     }
@@ -122,9 +117,9 @@ void* malloc(size_t size) {
 
     // then else if we actually have a size to allocate
     // we need to know where our heap began
-    uint8_t *memory_loc = (uint8_t*) heap_beginning;
+    uint8_t *memory_loc = (uint8_t*)  memory_info.heap_beginning;
     // and then loop through our existing blocks so if we find a free one which has the required size we can give it back
-    while ((uint64_t) memory_loc < last_alloc) {
+    while ((uint64_t) memory_loc < memory_info.last_alloc) {
         // we get the block where we are at right now
         alloc_t *alloc = (alloc_t*)memory_loc;
 
@@ -158,7 +153,7 @@ void* malloc(size_t size) {
 
             // firstly we set the current structs availability to 1 so its marked as used
             alloc->status = 1;
-            memory_used += alloc->size + sizeof(alloc_t);
+            memory_info.memory_used += alloc->size + sizeof(alloc_t);
             // clear the memory when we reuse an old memory block
             memset((void*)((uint64_t)alloc + sizeof(alloc_t)), 0, alloc->size);
             // and then we just return a pointer to where the actual memory starts after the struct
@@ -172,7 +167,7 @@ void* malloc(size_t size) {
 
     // here we define a label which is called if we couldnt find anything free which fits us or if we were at the end of the already allocated memory
     new_alloc:;
-    if (last_alloc + size + sizeof(alloc_t) >= heap_end) {
+    if (memory_info.last_alloc + size + sizeof(alloc_t) >= memory_info.heap_end) {
         // we are out of memory and probably need to panic here (kernel panic) but I havent implemented that yet
         return 0;
     }
@@ -183,10 +178,10 @@ void* malloc(size_t size) {
     new->status = 1;
     new->size = size;
 
-    last_alloc += size + sizeof(alloc_t);
+    memory_info.last_alloc += size + sizeof(alloc_t);
 
     // then we also have to add the new used memory to our used memory counter
-    memory_used += size + sizeof(alloc_t);
+    memory_info.memory_used += size + sizeof(alloc_t);
 
     // and we clear the memory by setting everything in it to 0
     memset((void*)((uint64_t)new + sizeof(alloc_t)), 0, size);
