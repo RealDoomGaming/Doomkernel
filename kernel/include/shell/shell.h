@@ -5,7 +5,7 @@
 
 #define MAX_CHARS_IN_LINE 128
 #define MAX_ARGUMENTS 64
-#define COMMANDS 3
+#define COMMANDS 4
 
 // right now henlos is only a test command so I see if it can recognise if a command is in this list
 static const char *valid_commands[COMMANDS] = {"henlos", "faerts", "help", "meminfo"};
