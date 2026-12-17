@@ -8,6 +8,7 @@ typedef enum {
     CMD_FAERTS = 1, 
     CMD_HELP = 2,
     CMD_MEMINFO = 3,
+    CMD_CPUINFO = 4,
 } command_id_t;
 
 void forward_command(int);
@@ -15,5 +16,6 @@ void forward_command(int);
 // the commands of the shell
 void help();
 void meminfo();
+void cpuinfo();
 
 #endif
