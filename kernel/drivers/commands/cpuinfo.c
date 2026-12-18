@@ -15,11 +15,26 @@ void get_cpuinfo_leaf(uint32_t leaf) {
     cpuinfo_registers.edx = edx;
 }
 
+void print_register(uint32_t value) {
+    char char1, char2, char3, char4;
+
+    char1 = value >> 0;
+    char2 = value >> 8;
+    char3 = value >> 16;
+    char4 = value >> 24;
+
+    printf("%c%c%c%c", char1, char2, char3, char4);
+}
+
 void cpuinfo() {
     // in here we want to get a bunch of information from the cpu
     // we can do this by executing the cpuid instruction with different numbers called leafs
     // we get an answer back in 4 registers in each are 4 characters in hex
     // once we get them back we can use them
 
+    printf("\nCPU Info:\n");
     get_cpuinfo_leaf(0);
+    print_register(cpuinfo_registers.ebx);
+    print_register(cpuinfo_registers.ecx);
+    print_register(cpuinfo_registers.edx);
 }

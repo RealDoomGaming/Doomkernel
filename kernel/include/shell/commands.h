@@ -23,6 +23,6 @@ typedef struct {
     uint32_t ebx;
     uint32_t ecx;
     uint32_t edx;
-} reisters_t;
+} registers_t;
 
 #endif
