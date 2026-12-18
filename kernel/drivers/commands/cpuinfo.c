@@ -35,6 +35,6 @@ void cpuinfo() {
     printf("\nCPU Info:\n");
     get_cpuinfo_leaf(0);
     print_register(cpuinfo_registers.ebx);
-    print_register(cpuinfo_registers.ecx);
     print_register(cpuinfo_registers.edx);
+    print_register(cpuinfo_registers.ecx);
 }
