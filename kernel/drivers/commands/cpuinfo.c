@@ -26,15 +26,43 @@ void print_register(uint32_t value) {
     printf("%c%c%c%c", char1, char2, char3, char4);
 }
 
+void print_registers() {
+    print_register(cpuinfo_registers.ebx);
+    print_register(cpuinfo_registers.edx);
+    print_register(cpuinfo_registers.ecx);
+}
+
+void print_register_hex(uint32_t value) {
+    printf("%x", value);
+}
+
+void print_registers_hex(uint64_t leaf) {
+    get_cpuinfo_leaf(leaf);
+
+    print_register_hex(cpuinfo_registers.eax);
+    print_register_hex(cpuinfo_registers.ebx);
+    print_register_hex(cpuinfo_registers.edx);
+    print_register_hex(cpuinfo_registers.ecx);
+}
+
+void print_cpuinfo(uint64_t leaf) {
+    get_cpuinfo_leaf(leaf);
+
+    print_registers();
+}
+
 void cpuinfo() {
     // in here we want to get a bunch of information from the cpu
     // we can do this by executing the cpuid instruction with different numbers called leafs
     // we get an answer back in 4 registers in each are 4 characters in hex
     // once we get them back we can use them
 
-    printf("\nCPU Info:\n");
-    get_cpuinfo_leaf(0);
-    print_register(cpuinfo_registers.ebx);
-    print_register(cpuinfo_registers.edx);
-    print_register(cpuinfo_registers.ecx);
+    printf("\nCPU Info: \n");
+
+    printf("Name: ");
+    print_cpuinfo(0);
+    printf("\n");
+
+    printf("Family: ");
+    print_registers_hex(1);
 }
