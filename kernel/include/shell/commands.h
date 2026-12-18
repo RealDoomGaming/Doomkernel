@@ -18,4 +18,11 @@ void help();
 void meminfo();
 void cpuinfo();
 
+typedef struct {
+    uint32_t eax;
+    uint32_t ebx;
+    uint32_t ecx;
+    uint32_t edx;
+} reisters_t;
+
 #endif
