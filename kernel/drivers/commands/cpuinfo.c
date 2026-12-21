@@ -51,6 +51,36 @@ void print_cpuinfo(uint64_t leaf) {
     print_registers();
 }
 
+void print_leaf_one() {
+    get_cpuinfo_leaf(1);
+
+    // this doesnt work => print_register(cpuinfo_registers.eax);
+    // the family of the cpu are the bits 11:8
+    uint32_t family = (cpuinfo_registers.eax >> 8) & 0xF;
+    // the model of the cpu are bits 7:4
+    uint32_t model = (cpuinfo_registers.eax >> 4) & 0xF;
+    // the stepping of the cpu are bits 3:0
+    uint32_t stepping = cpuinfo_registers.eax & 0xF;
+    // the extended model are bits 19:16
+    uint32_t extended_model = (cpuinfo_registers.eax >> 16) & 0xF;
+    // the extended family are bits 27:20
+    uint32_t extended_family = (cpuinfo_registers.eax >> 20) & 0xFF;
+
+    // now to printing everything
+    // firstly printin the family
+    printf("Family: ");
+    if (family == 15) {
+        printf("%d\n", family + extended_family);
+    }
+    // then the model
+    printf("Model: ");
+    if (family == 15 || family == 6) {
+        printf("%d\n", (extended_model << 4) + model);
+    }
+    // then we print the stepping
+    printf("Stepping: %d", stepping);
+}
+
 void cpuinfo() {
     // in here we want to get a bunch of information from the cpu
     // we can do this by executing the cpuid instruction with different numbers called leafs
@@ -59,10 +89,11 @@ void cpuinfo() {
 
     printf("\nCPU Info: \n");
 
-    printf("Name: ");
+    // the vendor name we get from leaf 0
+    printf("Vendor: ");
     print_cpuinfo(0);
     printf("\n");
 
-    printf("Family: ");
-    print_registers_hex(1);
+    // here we print everything from the cpu leaf 1
+    print_leaf_one();
 }
