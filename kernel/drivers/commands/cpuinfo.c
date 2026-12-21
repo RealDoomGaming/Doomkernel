@@ -79,6 +79,14 @@ void print_leaf_one() {
     }
     // then we print the stepping
     printf("Stepping: %d", stepping);
+
+    const uint32_t leaf = 2147483648;
+    const uint32_t compare = 2147483652;
+
+    get_cpuinfo_leaf(leaf);
+    if (cpuinfo_registers.eax >= compare) {
+        
+    }
 }
 
 void cpuinfo() {
