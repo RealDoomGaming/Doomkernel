@@ -45,6 +45,15 @@ void print_registers_hex(uint64_t leaf) {
     print_register_hex(cpuinfo_registers.ecx);
 }
 
+void print_registers_normal_order(uint64_t leaf) {
+    get_cpuinfo_leaf(leaf);
+
+    print_register(cpuinfo_registers.eax);
+    print_register(cpuinfo_registers.ebx);
+    print_register(cpuinfo_registers.ecx);
+    print_register(cpuinfo_registers.edx);
+}
+
 void print_cpuinfo(uint64_t leaf) {
     get_cpuinfo_leaf(leaf);
 
@@ -78,14 +87,21 @@ void print_leaf_one() {
         printf("%d\n", (extended_model << 4) + model);
     }
     // then we print the stepping
-    printf("Stepping: %d", stepping);
+    printf("Stepping: %d\n", stepping);
 
-    const uint32_t leaf = 2147483648;
-    const uint32_t compare = 2147483652;
+    printf("Vendor: ");
 
-    get_cpuinfo_leaf(leaf);
-    if (cpuinfo_registers.eax >= compare) {
-        
+    const uint32_t first_leaf = 2147483648;
+    const uint32_t second_leaf = 2147483650;
+    const uint32_t thrid_leaf = 2147483651;
+    const uint32_t last_leaf = 2147483652;
+
+    get_cpuinfo_leaf(first_leaf);
+    if (cpuinfo_registers.eax >= last_leaf) {
+        // has a brand string so we get it one leaf at a time
+        print_registers_normal_order(second_leaf);
+        print_registers_normal_order(thrid_leaf);
+        print_registers_normal_order(last_leaf);
     }
 }
 
