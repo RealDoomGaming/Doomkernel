@@ -116,7 +116,17 @@ void print_leaf_one() {
     // mask which turns every other bit we dont need to 0
     uint32_t mask = 1;
     const uint32_t long_mode = (cpuinfo_registers.edx >> 29) & mask;
-    printf("Long Mode: %s", long_mode == 1 ? "yes" : "no");
+    printf("Long Mode: %s\n", long_mode == 1 ? "yes" : "no");
+
+    const uint32_t address_size_leaf = 2147483656;
+    get_cpuinfo_leaf(address_size_leaf);
+    // the physicall address are the first 8 bits
+    const uint32_t physical_address = cpuinfo_registers.eax & 0xFF;
+    // the virtual adress are the other 8 bits
+    const uint32_t virtual_address = (cpuinfo_registers.eax >> 8) & 0xFF;
+    // and then we print both addresses
+    printf("Physical Address: %d\n", physical_address);
+    printf("Virtual Address: %d", virtual_address);
 }
 
 void cpuinfo() {
