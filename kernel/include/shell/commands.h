@@ -9,6 +9,7 @@ typedef enum {
     CMD_HELP = 2,
     CMD_MEMINFO = 3,
     CMD_CPUINFO = 4,
+    CMD_CLEAR = 5,
 } command_id_t;
 
 void forward_command(int);
@@ -17,7 +18,9 @@ void forward_command(int);
 void help();
 void meminfo();
 void cpuinfo();
+void clear_cmd();
 
+// registers for the cpuinfo so I can save data I get back
 typedef struct {
     uint32_t eax;
     uint32_t ebx;

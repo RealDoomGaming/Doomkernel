@@ -24,6 +24,9 @@ void forward_command(int command_index) {
         case CMD_CPUINFO:
             cpuinfo();
             break;
+        case CMD_CLEAR:
+            clear_cmd();
+            break;
         default:
             printf("\nNot a Valid Command");
             break;
