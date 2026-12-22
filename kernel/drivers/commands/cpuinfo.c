@@ -65,15 +65,17 @@ void print_leaf_one() {
 
     // this doesnt work => print_register(cpuinfo_registers.eax);
     // the family of the cpu are the bits 11:8
-    uint32_t family = (cpuinfo_registers.eax >> 8) & 0xF;
+    const int32_t family = (cpuinfo_registers.eax >> 8) & 0xF;
     // the model of the cpu are bits 7:4
-    uint32_t model = (cpuinfo_registers.eax >> 4) & 0xF;
+    const uint32_t model = (cpuinfo_registers.eax >> 4) & 0xF;
     // the stepping of the cpu are bits 3:0
-    uint32_t stepping = cpuinfo_registers.eax & 0xF;
+    const uint32_t stepping = cpuinfo_registers.eax & 0xF;
     // the extended model are bits 19:16
-    uint32_t extended_model = (cpuinfo_registers.eax >> 16) & 0xF;
+    const uint32_t extended_model = (cpuinfo_registers.eax >> 16) & 0xF;
     // the extended family are bits 27:20
-    uint32_t extended_family = (cpuinfo_registers.eax >> 20) & 0xFF;
+    const uint32_t extended_family = (cpuinfo_registers.eax >> 20) & 0xFF;
+    // the hypervisor is bit 31 of the ECX
+    const uint32_t hypervisor = (cpuinfo_registers.ecx >> 31); 
 
     // now to printing everything
     // firstly printin the family
@@ -103,6 +105,18 @@ void print_leaf_one() {
         print_registers_normal_order(thrid_leaf);
         print_registers_normal_order(last_leaf);
     }
+    printf("\n");
+
+    // hypervisor stuff
+    printf("Hypervisor: %s\n", hypervisor == 1 ? "yes" : "no");
+
+    // long mode stuff
+    const uint32_t long_mode_leaf = 2147483649;
+    get_cpuinfo_leaf(long_mode_leaf);
+    // mask which turns every other bit we dont need to 0
+    uint32_t mask = 1;
+    const uint32_t long_mode = (cpuinfo_registers.edx >> 29) & mask;
+    printf("Long Mode: %s", long_mode == 1 ? "yes" : "no");
 }
 
 void cpuinfo() {
