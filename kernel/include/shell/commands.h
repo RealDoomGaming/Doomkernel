@@ -2,6 +2,7 @@
 #define __COMMANDS_H
 
 #include <stdint.h>
+#include <shell/shell.h>
 
 typedef enum {
     CMD_HENLOS = 0,
@@ -10,15 +11,20 @@ typedef enum {
     CMD_MEMINFO = 3,
     CMD_CPUINFO = 4,
     CMD_CLEAR = 5,
+    CMD_ECHO = 6,
 } command_id_t;
 
 void forward_command(int);
+
+// the command struct where we save the command to
+extern command_t *command;
 
 // the commands of the shell
 void help();
 void meminfo();
 void cpuinfo();
 void clear_cmd();
+void echo();
 
 // registers for the cpuinfo so I can save data I get back
 typedef struct {

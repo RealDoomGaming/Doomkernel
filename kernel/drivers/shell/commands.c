@@ -2,7 +2,9 @@
 #include <shell/shell.h>
 
 #include <stdio.h>
-#include <stdint.h>
+#include <stdlib.h>
+
+command = (command_t*)malloc(sizeof(command_t));
 
 void forward_command(int command_index) {
     // then we have a switch
@@ -26,6 +28,9 @@ void forward_command(int command_index) {
             break;
         case CMD_CLEAR:
             clear_cmd();
+            break;
+        case CMD_ECHO:
+            echo();
             break;
         default:
             printf("\nNot a Valid Command");

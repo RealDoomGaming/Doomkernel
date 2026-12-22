@@ -93,7 +93,8 @@ int handle_command(command_t *command) {
 uint64_t shell_handle_key(char c) {
     if (c == '\n') {
         // create new command_t struct
-        command_t *command = (command_t*)malloc(sizeof(command_t));
+        free(command);
+        command = (command_t*)malloc(sizeof(command_t));
 
         // do something with the command in the future
         int command_index = handle_command(command);
