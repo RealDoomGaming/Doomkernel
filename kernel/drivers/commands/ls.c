@@ -10,7 +10,7 @@ void ls() {
     initrd_entry_t *current_entry;
     while (idx < file_count) {
         current_entry = get_entry(idx);
-        printf("%s: %d\n", current_entry->name, current_entry->size);
+        printf("%s: %d bytes\n", current_entry->name, current_entry->size);
         idx++;
     }
 }
