@@ -30,6 +30,9 @@ void forward_command(int command_index) {
         case CMD_ECHO:
             echo();
             break;
+        case CMD_LS:
+            ls();
+            break;
         default:
             printf("\nNot a Valid Command");
             break;

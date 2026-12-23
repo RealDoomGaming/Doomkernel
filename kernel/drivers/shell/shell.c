@@ -24,7 +24,7 @@ void init_shell() {
 
 void print_promt() {
     // in this function we just print the prompt
-    const char *prompt = "\nDOOMKERNEL> ";
+    const char *prompt = "DOOMKERNEL>";
     
     uint64_t idx = 0;
     while (prompt[idx] != '\0') {

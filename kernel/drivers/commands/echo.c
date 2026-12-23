@@ -16,4 +16,6 @@ void echo() {
 
         argv_idx++;
     }
+
+    printf("\n");
 }

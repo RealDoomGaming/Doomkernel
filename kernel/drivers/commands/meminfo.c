@@ -12,10 +12,11 @@ typedef struct {
 */
 
 void meminfo() {
-    printf("\nBeginning of the heap: %x\n", memory_info.heap_beginning);
+    printf("\n");
+    printf("Beginning of the heap: %x\n", memory_info.heap_beginning);
     printf("End of the Heap: %x\n", memory_info.heap_end);
     printf("Heap Size: %d\n", memory_info.heap_end - memory_info.heap_beginning);
     printf("Free Heap Size: %d\n", ( memory_info.heap_end - memory_info.heap_beginning) - memory_info.memory_used);
     printf("How much memory is currently being used: %d\n", memory_info.memory_used);
-    printf("Last Allocation address: %x", memory_info.last_alloc);
+    printf("Last Allocation address: %x\n", memory_info.last_alloc);
 }

@@ -126,7 +126,7 @@ void print_leaf_one() {
     const uint32_t virtual_address = (cpuinfo_registers.eax >> 8) & 0xFF;
     // and then we print both addresses
     printf("Physical Address: %d\n", physical_address);
-    printf("Virtual Address: %d", virtual_address);
+    printf("Virtual Address: %d\n", virtual_address);
 }
 
 void cpuinfo() {
