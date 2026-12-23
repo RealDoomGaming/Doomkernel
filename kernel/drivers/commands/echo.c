@@ -11,7 +11,8 @@ void echo() {
         // loop through the arguments of the echo and
         char *s = command->argv[argv_idx];
 
-        printf("%s", s);
+        // each string is its own word so we manually have to print spaces
+        printf("%s ", s);
 
         argv_idx++;
     }
