@@ -16,6 +16,7 @@ static uint64_t length;
 void buffer_clear();
 
 void init_shell() {
+    command = (command_t*)malloc(sizeof(command_t));
     buffer_clear();
 }
 
@@ -52,6 +53,8 @@ void buffer_clear() {
     print_promt();
 }
 
+// redundant function (will keep around tho)
+/*
 char *get_command(command_t *command) {
     // here we will get the comment so the first part from the input
     // so we start reading the stuff from the line buffer until '\0'
@@ -68,11 +71,12 @@ char *get_command(command_t *command) {
     command_string[offset++] = '\0';
     return command_string;
 }
+*/
 
 int handle_command(command_t *command) {
     // handle handle
     tokenize(command, line_buffer);
-    char *gotten_command = get_command(command);
+    char *gotten_command = command->argv[0];
 
     uint64_t command_index = -1;
     uint8_t found = 0;

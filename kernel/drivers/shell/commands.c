@@ -4,8 +4,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-command = (command_t*)malloc(sizeof(command_t));
-
 void forward_command(int command_index) {
     // then we have a switch
     switch (command_index) {
