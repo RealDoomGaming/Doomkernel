@@ -45,5 +45,5 @@ void tokenize(command_t *command_struct, char line_buffer[MAX_CHARS_IN_LINE+1]) 
     }
 
     line_buffer[idx++] = '\0';
-    command_struct->argc = argv_idx;
+    command_struct->argc = argv_idx-1;
 }
