@@ -15,6 +15,8 @@ static uint64_t length;
 
 void buffer_clear();
 
+command_t *command;
+
 void init_shell() {
     command = (command_t*)malloc(sizeof(command_t));
     buffer_clear();
