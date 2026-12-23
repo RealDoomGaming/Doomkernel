@@ -51,3 +51,15 @@ initrd_entry_t *fs_read(char *name) {
 void *fs_get_data(initrd_entry_t *entry) {
     return fs_data + entry->offset;
 }
+
+uint32_t amount_of_files() {
+    return fs_file_count;
+}
+
+initrd_entry_t *get_entry(uint32_t idx) {
+    if (idx < fs_file_count) {
+        return fs_entries + idx;
+    } else {
+        return NULL;
+    }
+}

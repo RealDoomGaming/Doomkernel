@@ -17,5 +17,7 @@ typedef struct {
 void fs_init(uint64_t);
 initrd_entry_t *fs_read(char*);
 void *fs_get_data(initrd_entry_t *entry);
+uint32_t amount_of_files();
+initrd_entry_t *get_entry(uint32_t idx);
 
 #endif
