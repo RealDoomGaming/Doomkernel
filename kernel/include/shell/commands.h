@@ -13,6 +13,7 @@ typedef enum {
     CMD_CLEAR = 5,
     CMD_ECHO = 6,
     CMD_LS = 7,
+    CMD_CAT = 8,
 } command_id_t;
 
 void forward_command(int);

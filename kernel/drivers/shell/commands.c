@@ -33,6 +33,9 @@ void forward_command(int command_index) {
         case CMD_LS:
             ls();
             break;
+        case CMD_CAT:
+            cat();
+            break;
         default:
             printf("\nNot a Valid Command");
             break;
