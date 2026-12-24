@@ -28,6 +28,7 @@ void cpuinfo();
 void clear_cmd();
 void echo();
 void ls();
+void cat();
 
 // registers for the cpuinfo so I can save data I get back
 typedef struct {
